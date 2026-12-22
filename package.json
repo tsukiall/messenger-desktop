@@ -1,0 +1,57 @@
+{
+  "name": "messenger-desktop",
+  "productName": "Messenger Desktop",
+  "version": "0.1.0",
+  "description": "A dedicated desktop window for Facebook Messenger, with native notifications and links that open in your default browser.",
+  "author": "messenger-desktop",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "smoke": "node scripts/smoke.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "dist:win": "node scripts/build-win.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "local.messenger-desktop",
+    "productName": "Messenger Desktop",
+    "copyright": "MIT licensed. Not affiliated with Meta.",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Messenger Desktop",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "MessengerDesktop-Setup-${version}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src file:">
+  <title>Messenger Desktop</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1c1e21;
+      --muted: #65676b;
+      --accent: #4f46e5;
+      --accent-text: #ffffff;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #18191a; --text: #e4e6eb; --muted: #b0b3b8; --accent: #6366f1; }
+    }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 0 16px;
+    }
+    img { width: 72px; height: 72px; }
+    h1 { font-size: 20px; font-weight: 600; margin: 16px 0 4px; }
+    p { color: var(--muted); margin: 0 0 20px; max-width: 32em; }
+    a.button {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    a.button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    #reason { font-size: 12px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon.png" alt="">
+    <h1>Can't reach Messenger</h1>
+    <p>Check your internet connection. The app tries again automatically every few seconds.</p>
+    <a class="button" href="https://www.facebook.com/messages/">Try again</a>
+    <p id="reason"></p>
+  </main>
+  <script>
+    const reason = new URLSearchParams(location.search).get('reason');
+    if (reason) document.getElementById('reason').textContent = reason;
+  </script>
+</body>
+</html>
